@@ -1,0 +1,109 @@
+================================================================================
+PROJECT: glaze
+TYPE: AI-Staged 3D Product & Scene Configurator (Web App)
+WORKSPACE: D:\Glaze
+================================================================================
+
+1. OVERVIEW & PRODUCT POSITIONING
+--------------------------------------------------------------------------------
+- Goal: Build an automated, local-first, Gen Z creative-tech 3D product & scene
+  staging studio in the browser.
+- Target Niche (How `glaze` differs from residential planners like Planner 5D):
+  * Focuses on products, packaging, merch, gadgets, and pop-up stalls/kiosks
+    staged in ~30 seconds (not multi-hour house floor plans).
+  * Automation-first: 1 model + 1 prompt -> 4 staged variations automatically.
+  * Brand-DNA Sync: Extract colors/mood from a logo or URL and apply directly
+    to 3D materials, pedestals, and lighting.
+  * Marketing-ready outputs: Transparent 4K PNGs (ads, menus, tarpaulins,
+    Canva) + lightweight embeddable 3D web widgets.
+  * Local-first & zero-subscription.
+- Hard Constraints:
+  * NO video-related features or timelines.
+  * No documentation-heavy boilerplate.
+- Visual Reference Mockup:
+  C:\Users\Admin\.gemini\antigravity\brain\e207279f-97aa-484e-8659-0d86e89aa275\ai_staged_3d_configurator_ui_1796311451758.jpg
+
+2. LOCKED TECH STACK (OPTIMIZED FOR INTEL UHD GRAPHICS)
+--------------------------------------------------------------------------------
+- Backend / Automation Engine: Rust (`axum` + `tokio` + `serde` + SQLite + WS)
+- 3D Viewport & Rendering:
+  * v1 Primary: Three.js (React Three Fiber) in-browser WebGL viewport for
+    smooth, reliable real-time orbit/materials/lighting on Intel(R) UHD
+    Graphics without Vulkan driver blockers.
+  * Automated 4K Export & QA: `browser-use` (Playwright headless snapshot +
+    automated UI regression testing).
+  * Optional Phase 4+ Upgrade: `vork` (headless Rust/Vulkan) if Intel UHD
+    Vulkan drivers test clean.
+- Frontend UI: `GradientDeck UI` (React + Tailwind) + `screenshot-to-code`
+  * Dark-mode 16:9 studio layout matching the reference mockup:
+    - Top bar: Scene title, Orbit / Zoom / Grid controls.
+    - Left/Center (70%): Interactive 3D viewport.
+    - Right sidebar (30%): AI Scene Prompt + Vibe Chips + "Auto-Stage",
+      Material & Brand Swatches, Lighting Presets (Studio Softbox, Warm Rim,
+      Daylight), and bottom bar ("Generate 4 Variations", "Export PNG (4K)").
+- AI Scene Director: Local `FreeLLMAPI` + `OmniRoute` fallback
+  * Local FreeLLMAPI endpoint: http://127.0.0.1:31415/v1
+  * Required header: Authorization: Bearer no-key-required
+
+3. LOCAL ENVIRONMENT NOTES (VERIFIED)
+--------------------------------------------------------------------------------
+- OS: Windows 11
+- GPU: Intel(R) UHD Graphics (no dedicated NVIDIA/CUDA GPU)
+- Rust (`rustc` / `cargo`): NOT installed on PATH yet -> install `rustup` in
+  Phase 0.
+- Node.js: v24.19.0 / npm: 11.17.0 (installed)
+- Python: `py` (Python 3.14; avoid bare `python` Store alias)
+- Note: `rust-anything` (in scratch) is not needed for greenfield `glaze`.
+
+4. CONSTRAINED AI & GUARDRAIL LAYER (FREE-MODEL RELIABILITY)
+--------------------------------------------------------------------------------
+To guarantee crisp, usable 3D outputs even with free/smaller LLMs:
+1. Constrained `serde` JSON Schema (Never raw 3D coordinates or JS code):
+   - AI only selects & tunes curated, pre-tested studio enums:
+     * `lighting_rig`: studio_softbox | warm_rim | daylight | neon_night
+     * `camera_preset`: hero_3_4 | front_clean | low_dramatic | top_angle
+     * `pedestal`: concrete_cube | matte_plinth | wood_table | none
+     * `finish`: matte | brushed_metal | ceramic_gloss | frosted
+     * `palette`: validated `#RRGGBB` hex colors
+2. Deterministic Rust Math & Bounds Clamping:
+   - Auto-frame camera distance from `.glb`/`.obj` bounding box (no clipping).
+   - Clamp light intensities (never pitch-black or blown out).
+   - Product-vs-backdrop contrast check so dark models pop cleanly.
+3. Few-Shot + Fallback Chain:
+   - Include 2-3 golden input->JSON examples in the system prompt.
+   - JSON repair/retry -> `OmniRoute` fallback -> deterministic keyword-matched
+     studio preset fallback (UI never breaks).
+4. UI Vibe Chips:
+   - Clickable style chips (`Luxury Matte`, `Warm Rim`, `Pop-Up Stall`,
+     `Clean White`) append structured hints to vague user prompts.
+5. Post-Render Pixel Sanity Check:
+   - Check luminance/coverage on rendered output and auto-nudge exposure/zoom
+     if a frame is underexposed or empty.
+
+5. PHASED EXECUTION PLAN
+--------------------------------------------------------------------------------
+- Phase 0: Environment Setup
+  * Install Rust via `rustup` (MSVC toolchain on Windows) and verify `cargo`.
+  * Scaffold workspace layout in `D:\Glaze` (`backend/` Rust + `frontend/`).
+
+- Phase 1: Rust Backend Core (`axum`) & Guardrail Layer
+  * Define constrained Scene JSON `serde` schema, bounding-box/contrast
+    validators, SQLite persistence, and WebSocket job stream.
+  * Implement `/api/stage` calling `FreeLLMAPI` / `OmniRoute` with few-shot
+    prompting and deterministic preset fallback.
+
+- Phase 2: Studio Web UI & Three.js Viewport
+  * Scaffold dark-mode studio UI (`GradientDeck UI` + `screenshot-to-code`).
+  * Build React Three Fiber viewport with `.glb`/`.obj` loader, Orbit/Zoom/Grid,
+    curated lighting rigs, PBR material swatches, and AI prompt + Vibe Chips.
+
+- Phase 3: Automation, Brand-DNA Sync & 4K Export
+  * Wire "Generate 4 Variations" concurrent tokio queue + live WebSocket UI.
+  * Add Brand-DNA palette extraction (logo/URL -> material & backdrop colors).
+  * Implement transparent 4K PNG export + 1-line embeddable 3D widget export.
+
+- Phase 4: Smart Loops & QA
+  * Add folder watcher for hands-free batch staging of dropped `.glb` files.
+  * Add `browser-use` automated UI & export regression tests.
+  * Optional: benchmark `vork` headless Vulkan rendering on Intel UHD Graphics.
+================================================================================

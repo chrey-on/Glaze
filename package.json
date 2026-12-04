@@ -1,0 +1,22 @@
+{
+  "name": "glaze",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w @glaze/shared && npm run build -w @glaze/web && npm run build -w @glaze/server",
+    "start": "node apps/server/dist/index.js",
+    "typecheck": "npm run typecheck -w @glaze/shared && npm run typecheck -w @glaze/server && npm run typecheck -w @glaze/web",
+    "test": "npm run test -w @glaze/shared && npm run test -w @glaze/server && npm run test -w @glaze/web",
+    "lint:budget": "node scripts/check-line-budget.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

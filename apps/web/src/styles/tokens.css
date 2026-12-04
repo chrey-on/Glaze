@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  accent-color: #d4b47b;
+  --studio-void: #0e1014;
+  --studio-panel: #15181f;
+  --studio-card: #1b1f28;
+  --studio-card-hover: color-mix(in oklab, #1b1f28, white 5%);
+  --studio-border: #323846;
+  --studio-border-strong: #475064;
+  --studio-ink: #f2f4f8;
+  --studio-ink-muted: #a4acc0;
+  --studio-gold: #d4b47b;
+  --studio-gold-bright: #ead09e;
+  --studio-gold-ink: #121316;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  block-size: 100%;
+  inline-size: 100%;
+  margin: 0;
+  background-color: var(--studio-void);
+  color: var(--studio-ink);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  scrollbar-color: #4a5163 #14171e;
+  scrollbar-width: auto;
+}
+
+::selection {
+  background-color: color-mix(in oklab, #d4b47b, transparent 62%);
+  color: #ffffff;
+}
+
+canvas {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--studio-gold-bright);
+  outline-offset: 2px;
+}
+
+input:not(input[type='range']):user-invalid,
+textarea:user-invalid {
+  border-color: #f87171;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/glaze.db*
+data/.secret.key
+data/uploads/
+data/renders/
+data/watch/
+.env
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
